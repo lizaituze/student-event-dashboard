@@ -274,10 +274,6 @@ alert(
 }
 
 }
-
-
-// CANCEL FUNCTION
-
 function cancelRegistration(id){
 
 let event =
