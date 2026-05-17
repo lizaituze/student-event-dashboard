@@ -3,150 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Student Event Registration Dashboard</title>
-
 <script src="https://cdn.tailwindcss.com"></script>
-
 </head>
 
 <body class="bg-gray-100">
 
 <!-- NAVBAR -->
-
-<nav class="bg-blue-600 text-white shadow sticky top-0">
-
-<div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-
-<h1 class="text-xl font-bold">
-Event Dashboard
-</h1>
-
-<input
-id="search"
-type="text"
-placeholder="Search events..."
-class="px-4 py-2 rounded text-black"
-/>
-
-</div>
-
+<nav class="bg-blue-600 text-white shadow sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+    <h1 class="text-xl font-bold text-center sm:text-left">Event Dashboard</h1>
+    <input
+      id="search"
+      type="text"
+      placeholder="Search events..."
+      class="w-full sm:w-64 px-4 py-2 rounded text-black text-sm"
+    />
+  </div>
 </nav>
 
 <!-- HERO -->
-
-<section class="bg-gradient-to-r from-blue-500 to-purple-600 text-white py-16 text-center">
-
-<h2 class="text-4xl font-bold mb-4">
-Student Event Registration System
-</h2>
-
-<p class="max-w-xl mx-auto">
-Register students, manage events and track seats dynamically.
-</p>
-
+<section class="bg-gradient-to-r from-blue-500 to-purple-600 text-white py-12 px-4 text-center">
+  <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
+    Student Event Registration System
+  </h2>
+  <p class="max-w-xl mx-auto text-sm sm:text-base">
+    Register students, manage events and track seats dynamically.
+  </p>
 </section>
 
 <!-- STATISTICS -->
-
-<section class="max-w-6xl mx-auto mt-8 grid md:grid-cols-3 gap-6 px-6">
-
-<div class="bg-white p-6 rounded shadow">
-
-<h3 class="font-bold">
-Total Events
-</h3>
-
-<p id="totalEvents" class="text-2xl">
-0
-</p>
-
-</div>
-
-<div class="bg-white p-6 rounded shadow">
-
-<h3 class="font-bold">
-Registered Students
-</h3>
-
-<p id="registeredStudents" class="text-2xl">
-0
-</p>
-
-</div>
-
-<div class="bg-white p-6 rounded shadow">
-
-<h3 class="font-bold">
-Remaining Seats
-</h3>
-
-<p id="remainingSeats" class="text-2xl">
-0
-</p>
-
-</div>
-
+<section class="max-w-6xl mx-auto mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 px-4">
+  <div class="bg-white p-6 rounded shadow text-center">
+    <h3 class="font-bold text-gray-600 text-sm uppercase mb-1">Total Events</h3>
+    <p id="totalEvents" class="text-3xl font-bold text-blue-600">0</p>
+  </div>
+  <div class="bg-white p-6 rounded shadow text-center">
+    <h3 class="font-bold text-gray-600 text-sm uppercase mb-1">Registered Students</h3>
+    <p id="registeredStudents" class="text-3xl font-bold text-green-600">0</p>
+  </div>
+  <div class="bg-white p-6 rounded shadow text-center">
+    <h3 class="font-bold text-gray-600 text-sm uppercase mb-1">Remaining Seats</h3>
+    <p id="remainingSeats" class="text-3xl font-bold text-purple-600">0</p>
+  </div>
 </section>
 
 <!-- EVENT DISPLAY -->
-
-<section class="max-w-6xl mx-auto px-6 mt-10">
-
-<h2 class="text-2xl font-bold mb-6">
-Available Events
-</h2>
-
-<div
-id="eventContainer"
-class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
->
-
-</div>
-
+<section class="max-w-6xl mx-auto px-4 mt-10">
+  <h2 class="text-2xl font-bold mb-6">Available Events</h2>
+  <div
+    id="eventContainer"
+    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+  ></div>
 </section>
 
 <!-- ADD EVENT FORM -->
-
-<section class="max-w-4xl mx-auto bg-white p-8 rounded shadow mt-10 mb-10">
-
-<h2 class="text-2xl font-bold mb-6">
-Add Event
-</h2>
-
-<form id="eventForm" class="space-y-4">
-
-<input
-id="title"
-type="text"
-placeholder="Event title"
-class="w-full border p-3 rounded"
-/>
-
-<input
-id="category"
-type="text"
-placeholder="Category"
-class="w-full border p-3 rounded"
-/>
-
-<input
-id="seats"
-type="number"
-placeholder="Seats"
-class="w-full border p-3 rounded"
-/>
-
-<button
-class="bg-blue-600 text-white px-6 py-3 rounded"
->
-
-Add Event
-
-</button>
-
-</form>
-
+<section class="max-w-4xl mx-auto bg-white p-6 sm:p-8 rounded shadow mt-10 mb-10 mx-4 sm:mx-auto">
+  <h2 class="text-2xl font-bold mb-6">Add Event</h2>
+  <form id="eventForm" class="space-y-4">
+    <input id="title"    type="text"   placeholder="Event title" class="w-full border p-3 rounded text-sm sm:text-base" />
+    <input id="category" type="text"   placeholder="Category"    class="w-full border p-3 rounded text-sm sm:text-base" />
+    <input id="seats"    type="number" placeholder="Seats"       class="w-full border p-3 rounded text-sm sm:text-base" />
+    <button type="submit" class="w-full sm:w-auto bg-blue-600 text-white px-6 py-3 rounded hover:bg-blue-700 transition">
+      Add Event
+    </button>
+  </form>
 </section>
 
 <script src="script.js"></script>
