@@ -218,10 +218,6 @@ event.id
 
 }
 );
-
-
-// CANCEL BUTTON
-
 card
 .querySelector(
 ".cancel"
@@ -242,9 +238,6 @@ event.id
 updateStats();
 
 }
-
-
-// REGISTER FUNCTION
 
 function registerEvent(id){
 
